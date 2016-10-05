@@ -80,7 +80,7 @@ During the lifecycle of an issue (within the Kanban workflow), status may be tra
 * Before active development on an assigned issue, staff must create a new branch. Issues are never addressed in the `develop` or `master` branch; they are only merged there after review and approval.
 * The branch names must adhere to the following naming convention: `<type (feature,bug,task)>/<issue-number>_<optional-clarifying-short-description>/<optional-developer-name>. For example: `feature/12_update-angular`. Or, when an issue is big enough to have multiple developers: `feature/12_update-angular/miguelaraco`.
 
-**Committing  Code***
+**Committing  Code**
 
 * When committing code, follow the conventions described in [How to Write a Git Commit Message](http://chris.beams.io/posts/git-commit/).
 * Each commit should be a single logical change. Don't make several logical changes in one commit. For example, if a patch fixes a bug and optimizes the performance of a feature, split it into two separate commits.
@@ -94,13 +94,13 @@ When you issue a pull request, you need to fill out:
 
 * `Title` - The first thing in the title should be a reference to the related issue, followed by a short description. For example: "feature/20 - Add encryption to ..."
 * `Comment` - The comment should be a markdown summary list of the resulting changes that users can expect as part of the subsequent merge. You should do this in CHANGELOG style because this is typically what will be used to update the CHANGELOG when the change is released.
-** CHANGELOG style needs to be in bullet-list form (can be nested).
-** If the change complete's a feature or task, you should write `Complete #<issue-number>`. For example, `Complete #32`. Buy doing this, GitHub will automatically close the issue when the pull request is merged.
-** If the change resolves a bug, you should write `Fix #<issue-number>`. For example, `Fix #33`. Again, GitHub will automatically close the issue when the pull request is merged.
-** Use capital letters to start each bullet point.
-** Don't use periods at the end of each bullet point.
-** If your pull request introduces breaking changes (especially if you are in an API related project), you need to MUST state them. For example: `### Breaking Changes` (then a bulleted list of the breaking changes).
-** At the end of the day, this pull request message is for the benefit of the user and so you need to wear that hat when composing the commit comment. What is essential or helpful for the user to know?
+ * CHANGELOG style needs to be in bullet-list form (can be nested).
+ * If the change complete's a feature or task, you should write `Complete #<issue-number>`. For example, `Complete #32`. Buy doing this, GitHub will automatically close the issue when the pull request is merged.
+ * If the change resolves a bug, you should write `Fix #<issue-number>`. For example, `Fix #33`. Again, GitHub will automatically close the issue when the pull request is merged.
+ * Use capital letters to start each bullet point.
+ * Don't use periods at the end of each bullet point.
+ * If your pull request introduces breaking changes (especially if you are in an API related project), you need to MUST state them. For example: `### Breaking Changes` (then a bulleted list of the breaking changes).
+ * At the end of the day, this pull request message is for the benefit of the user and so you need to wear that hat when composing the commit comment. What is essential or helpful for the user to know?
 
 **Reviewing and Rejecting or Merging a Pull Request**
 
