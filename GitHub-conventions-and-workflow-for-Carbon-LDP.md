@@ -78,7 +78,7 @@ During the lifecycle of an issue (within the Kanban workflow), status may be tra
 **Branching and Branch Naming Conventions**
 
 * Before active development on an assigned issue, staff must create a new branch. Issues are never addressed in the `develop` or `master` branch; they are only merged there after review and approval.
-* The branch names must adhere to the following naming convention: `<type (feature,bug,task)>/<#issue-number>_<optional-clarifying-short-description>/<optional-developer-name>. For example: `feature/#12_update-angular`. Or, when an issue is big enough to have multiple developers: `feature/12_update-angular/miguelaraco`.
+* The branch names must adhere to the following naming convention: `<type (feature,bug,task)>/<#issue-number>_<optional-clarifying-short-description>/<optional-developer-name>. For example: `feature/#12_update-angular`. Or, when an issue is big enough to have multiple developers: `feature/#12_update-angular/miguelaraco`.
 
 **Committing  Code**
 
