@@ -6,19 +6,20 @@ This page describes the conventions we use and the workflow we follow. It is int
 
 ## Where to Open Issues
 
-Several GitHub repositories can be found in the CarbonLDP organization. Ideally, we like to have issues opened against the repository that is most appropriate to the given issue. In some cases, however, you may not know which repository is most appropriate. For that reason, we have established this general repository for instructional wiki pages (like this one) and for general or unclassified issues. If you are pretty sure you know which repo your issue pertains to, post the issue in that repo. **If you are in doubt about which repo your issue pertains to, post it here.**
+Several GitHub repositories can be found in the CarbonLDP organization. Ideally, we like to have issues opened against the repository that is most appropriate to the given issue. In some cases, however, you may not know which repository is most appropriate. For that reason, we have established this general repository for instructional wiki pages (like this one), and for general or unclassified issues. If you are pretty sure you know which repo your issue pertains to, post the issue in that repo. **If you are in doubt about which repo your issue pertains to, post it here.**
 
-After posting an issue here, our staff will likely open a duplicate issue in the appropriate repository. We will then post a comment to the issue that references the duplicate and close the original. That is to say, we will move the issue to the appropriate repository by way of duplication.
+After posting an issue here, our staff will likely migrate it to the appropriate public repository. We will then post a comment to the issue that references the duplicate and close the original. That is to say, we will move the issue to the appropriate repository by way of duplication.
 
 ## New Issue Requirements for the User Community
 
-Carbon LDP users should not concern themselves with issue labels, milestones, or assignees. To open a new issue...
+Carbon LDP users should not concern themselves with issue labels, milestones, or assignees. What is more, in this repository we have included some issue templates to ease your issue reporting process. To open a new issue:
 
 * Navigate to the repository the issue pertains to, or this one if you are unsure.
 * Click on the Issues tab.
 * Click the New Issue button.
+* If available, select the template that best accommodates to your needs, and fill the corresponding sections.
 * Provide a brief, but descriptive (non-ambiguous) title.
-* Provide comments and screenshots describing the issue in greater detail. If reporting a platform issue, please provide the platform version from your Carbon LDP server, which can be obtained from your server at the following URL: `<host>/platform/api/`.
+* Provide comments and screenshots describing the issue in greater detail. If reporting a platform issue, please provide the platform version from your Carbon LDP server, which can be obtained from your server at the following URL: `<host>/.system/platform/`.
 
 # Issue Processing Workflow for Carbon LDP Staff
 
@@ -26,11 +27,9 @@ Carbon LDP users should not concern themselves with issue labels, milestones, or
 
 After a new issue has been opened, Carbon LDP staff may process and manage the issue using the following workflow.
 
-**Identify the correct repo** for the issue and if necessary, move it by creating a duplicate issue in the appropriate repository. Add a comment to the original issue, which links to the new duplicate following this convention as an example:
+**Identify the correct repo** for the issue and if necessary, move it to the appropriate public repository using the transfer functionality provided by Github. If the issue needs to be resolved within a private repository, internally duplicate it and add a comment to the new issue, which links to the original one, following this convention as an example:
 
-> This issue corresponds to carbonldp-panel because it's actually a component of document-explorer module which lives inside that project.
-
-> Moved to CarbonLDP/carbonldp-panel#11
+> This issue corresponds to the originally reported issue: CarbonLDP/carbonldp-platform#13.
 
 Note that the hyperlink is created automatically by GitHub just by adding the reference to <organization>/<repo>#<issue-number> in your comment.
 
@@ -78,7 +77,7 @@ During the lifecycle of an issue (within the Kanban workflow), status may be tra
 **Branching and Branch Naming Conventions**
 
 * Before active development on an assigned issue, staff must create a new branch. Issues are never addressed in the `develop` or `master` branch; they are only merged there after review and approval.
-* The branch names must adhere to the following naming convention: `<type (feature,bug,task)>/#<issue-number>_<optional-clarifying-short-description>_<optional-developer-name>`. For example: `feature/#12_update-angular`. Or, when an issue is big enough to have multiple developers: `feature/#12_update-angular_miguelaraco`.
+* The branch names must adhere to the following naming convention: `<type (feature,bug,task)>/#<issue-number>_<optional-clarifying-short-description>_<optional-developer-name>`. For example: `feature/#12_update-angular`. Or, when an issue is big enough to have multiple developers: `feature/#12_update-angular_johndoe`.
 
 **Committing  Code**
 
@@ -88,31 +87,49 @@ During the lifecycle of an issue (within the Kanban workflow), status may be tra
 * Commit early and often. Small, self-contained commits are easier to understand and revert when something goes wrong.
 * Commits should be ordered logically. For example, if commit X depends on changes done in commit Y, then commit Y should come before commit X.
 
+**Updating the CHANGELOG**
+
+When creating a PR that will affect final users, be sure you have modified the CHANGELOG.md file. For this use the following CHANGELOG style for clarity purposes:
+
+* CHANGELOG style needs to be in bullet-list form (can be nested).
+* Use capital letters to start each bullet point.
+* Don't use periods at the end of each bullet point.
+* Remember to maintain the **UNRELEASED** header. The project's maintainer will update that header before releasing a new version (which normally includes several messages).
+* Include your change in the corresponding header, depending on what you did:
+
+  * For bug fixes list your message under the **Fixed** header and describe the unexpected behavior that got corrected.
+  * For added features list your message under the **Added** header and describe what users can now do.
+  * For breaking changes list your message under the **Breaking Changes** header and add an explanation of what features no longer exist/work and describe the new way of making things.
+
+* If your change is related to an issue in a CarbonLDP repository, link that issue at the beginning of your message.
+
+A sample CHANGELOG message should look as follows:
+
+> ### FIXED
+> - [#13](https://github.com/CarbonLDP/carbonldp/issues/13) - Broken License link in website
+
+At the end of the day, this CHANGELOG message is for the benefit of the user and so you need to wear that hat when composing it. What is essential or helpful for the user to know?
+
 **Making a Pull Request**
 
 When you issue a pull request, you need to fill out:
 
 * `Title` - The first thing in the title should be a reference to the related issue, followed by a short description. For example: "feature/20 - Add encryption to ..."
-* `Comment` - The comment should be a markdown summary list of the resulting changes that users can expect as part of the subsequent merge. You should do this in CHANGELOG style because this is typically what will be used to update the CHANGELOG when the change is released.
+* `Comment` - The comment should be a markdown summary list of the resulting changes that users can expect as part of the subsequent merge. You should do this in CHANGELOG style for clarity purposes.
 
   * CHANGELOG style needs to be in bullet-list form (can be nested).
-  * If the change complete's a feature or task, you should write `Complete #<issue-number>`. For example, `Complete #32`. By doing this, GitHub will automatically close the issue when the pull request is merged.
+  * If the change complete's a feature or task, you should write `Resolve #<issue-number>`. For example, `Resolve #32`. By doing this, GitHub will automatically close the issue when the pull request is merged.
   * If the change resolves a bug, you should write `Fix #<issue-number>`. For example, `Fix #33`. Again, GitHub will automatically close the issue when the pull request is merged.
   * Use capital letters to start each bullet point.
   * Don't use periods at the end of each bullet point.
-  * If your pull request introduces breaking changes (especially if you are in an API related project), you need to MUST state them. For example: `### Breaking Changes` (then a bulleted list of the breaking changes).
+  * If your pull request introduces breaking changes (especially if you are in an API related project), you MUST state them. For example: `### Breaking Changes` (then a bulleted list of the breaking changes).
   * At the end of the day, this pull request message is for the benefit of the user and so you need to wear that hat when composing the commit comment. What is essential or helpful for the user to know?
-
-* **DON'T CHANGE CHANGELOG.md** yourself. The project's maintainer will update that file before releasing a new version (which normally includes several pull requests).
 
 **Reviewing and Rejecting or Merging a Pull Request**
 
-All pull requests are reviewed by a peer before being merged back into a main branch.
+**All pull requests are reviewed by a peer before being merged back into a main branch**.
 
 * The reviewer should post comments inline of code within the GitHub Files Changed tab in the pull request.
 * When an inline comment is made, the reviewer should click the `Start a Review` button on the comment, which establishes a review session or state under which multiple comments can be made.
 * When done, you can choose Comment, Approve, Request changes and leave a summary comment.
 * Steps for merging may be project-specific.
-
-
-
