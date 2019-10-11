@@ -97,11 +97,12 @@ When creating a PR that will affect final users, be sure you have modified the C
 * Remember to maintain the **UNRELEASED** header. The project's maintainer will update that header before releasing a new version (which normally includes several messages).
 * Include your change in the corresponding header, depending on what you did:
 
-  * For bug fixes list your message under the **Fixed** header and describe the unexpected behavior that got corrected.
   * For added features list your message under the **Added** header and describe what users can now do.
+  * For bug fixes list your message under the **Fixed** header and describe the unexpected behavior that got corrected.
   * For breaking changes list your message under the **Breaking Changes** header and add an explanation of what features no longer exist/work and describe the new way of making things.
-
-* If your change is related to an issue in a CarbonLDP repository, link that issue at the beginning of your message.
+* Beware of maintaining a consistent ordering in the headers. (Added/Fixed/Breaking Changes). 
+* Link the issue your change is related to at the beginning of your message.
+* Sort the messages included in the CHANGELOG using the issue number; from largest (most recent) to smallest.
 
 A sample CHANGELOG message should look as follows:
 
@@ -123,12 +124,14 @@ When you issue a pull request, you need to fill out:
   * Use capital letters to start each bullet point.
   * Don't use periods at the end of each bullet point.
   * If your pull request introduces breaking changes (especially if you are in an API related project), you MUST state them. For example: `### Breaking Changes` (then a bulleted list of the breaking changes).
-  * At the end of the day, this pull request message is for the benefit of the user and so you need to wear that hat when composing the commit comment. What is essential or helpful for the user to know?
+
+Bear in mind that all pull requests must be related to a corresponding issue. Otherwise, reviewers will reject the pull request.
 
 **Reviewing and Rejecting or Merging a Pull Request**
 
 **All pull requests are reviewed by a peer before being merged back into a main branch**.
 
+* All pull requests that are not related to an issue must be rejected.
 * The reviewer should post comments inline of code within the GitHub Files Changed tab in the pull request.
 * When an inline comment is made, the reviewer should click the `Start a Review` button on the comment, which establishes a review session or state under which multiple comments can be made.
 * When done, you can choose Comment, Approve, Request changes and leave a summary comment.
